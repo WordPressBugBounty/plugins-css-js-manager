@@ -3,8 +3,8 @@ Contributors: rajeshsingh520
 Donate link: piwebsolution.com
 Tags: Async CSS, Defer CSS, Defer JS, Async JS, pagespeed, remove css, remove js
 Requires at least: 3.0.1
-Tested up to: 7.1
-Stable tag: 2.4.49.76
+Tested up to: 7.2
+Stable tag: 2.4.49.77
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -95,6 +95,10 @@ Yes you can remove css or js based on the device if it is mobile or desktop
 Yes you can do that in the pro version
 
 == Changelog ==
+
+= 2.4.49.77 =
+* Tested for WC 11.3
+* Tested for WP 7.2
 
 = 2.4.49.76 =
 * Tested for WC 11.2
