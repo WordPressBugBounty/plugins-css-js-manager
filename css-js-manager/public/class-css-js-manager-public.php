@@ -28,6 +28,8 @@ class Css_Js_Manager_Public {
 	
 	private $version;
 
+	public $css;
+
 	
 	public function __construct( $plugin_name, $version ) {
 
@@ -58,7 +60,7 @@ class Css_Js_Manager_Public {
 				$this->css = get_post_meta($css_id, 'critical_css',true);
 				if($this->css !=""):
 				echo '<style id="critical-css" type="text/css">';
-				echo $this->css;
+				echo str_replace( '</', '<\/', (string) $this->css ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo '</style>';
 				endif;
 			}

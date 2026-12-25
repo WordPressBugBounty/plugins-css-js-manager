@@ -4,21 +4,21 @@
  *
  *
  * @link              piwebsolution.com
- * @since             2.4.49.77
+ * @since             2.4.49.79
  * @package           Css_Js_Manager
  *
  * @wordpress-plugin
  * Plugin Name:       CSS JS Manager, Async JavaScript, Defer Render Blocking CSS
  * Plugin URI:        https://www.piwebsolution.com/css-js-manager-documentation/
  * Description:       You can control how to load CSS or JS file, Both CSS and JS can be loaded Asynchronous or Normal. There are many rules that allow you to remove them from different type of pages
- * Version:           2.4.49.77
+ * Version:           2.4.49.79
  * Author:            Pi Websolution
  * Author URI: 		  https://www.piwebsolution.com
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       css-js-manager
  * Domain Path:       /languages
- * WC tested up to: 11.3
+ * WC tested up to: 11.4
  */
 
 // If this file is called directly, abort.
@@ -48,7 +48,7 @@ if(is_plugin_active( 'css-js-manager-pro/css-js-manager.php')){
  * Start at version 1.0.0 and use SemVer - https://semver.org
  * Rename this for your plugin and update it as you release new versions.
  */
-define( 'PLUGIN_CSS_JS_MANAGER', '2.4.49.77' );
+define( 'PLUGIN_CSS_JS_MANAGER', '2.4.49.79' );
 define( 'CSS_JS_MANAGER_BUY_URL', 'https://www.piwebsolution.com/cart/?add-to-cart=751&&variation_id=755' );
 define( 'CSS_JS_MANAGER_PRICE', '$25 ONLY' );
 define( 'CSS_JS_MANAGER_DEVELOPMENT_MODE', false );
@@ -108,6 +108,19 @@ function pisol_cjma_plugin_link( $links ) {
 	return $links;
 }
 add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pisol_cjma_plugin_link' );
+
+/**
+ * Prevent low-privileged users (e.g. Contributors) from setting the
+ * critical CSS meta fields through the Custom Fields panel / REST,
+ * which allowed Stored XSS via a crafted `</style><script>` payload.
+ * The fields are only writable through the plugin's own meta boxes.
+ */
+add_filter( 'is_protected_meta', function ( $protected, $meta_key, $meta_type ) {
+    if ( in_array( $meta_key, array( 'critical_css', 'critical_css_apply' ), true ) ) {
+        return true;
+    }
+    return $protected;
+}, 10, 3 );
 /**
  * Begins execution of the plugin.
  *

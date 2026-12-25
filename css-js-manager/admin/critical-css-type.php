@@ -61,23 +61,38 @@ class Critical_Css_Type {
 
 	function create_css_type() {
         register_post_type( 'pi_critical_css',
-          array(
-            'labels' => array(
-              'name' => __( 'Critical CSS' ),
-              'singular_name' => __( 'Critical CSS' ),
-              'add_new_item' => __('Add New Critical CSS')
-            ),
-            'public' => false,
-            'exclude_from_search' => true,
-            'publicaly_queryable' => true,
-            'show_ui'=>true,
-            'rewrite'=>false,
-            'show_in_nav_menus' => false,
-            'query_var' => false,
-            'has_archive' => false,
-            'supports'=>array('title'),
-            'menu_position'	=>	8,
-          )
+            array(
+                'labels' => array(
+                    'name'         => __( 'Critical CSS', 'critical-css-manager' ),
+                    'singular_name' => __( 'Critical CSS', 'critical-css-manager' ),
+                    'add_new_item' => __( 'Add New Critical CSS', 'critical-css-manager' ),
+                ),
+                'public'              => false,
+                'exclude_from_search' => true,
+                'publicly_queryable'  => false,
+                'show_ui'             => true,
+                'show_in_rest'        => false,
+                'rewrite'             => false,
+                'show_in_nav_menus'   => false,
+                'query_var'           => false,
+                'has_archive'         => false,
+                'supports'            => array( 'title' ),
+                'menu_position'       => 8,
+                'map_meta_cap'        => true,
+                'capabilities'        => array(
+                    'edit_posts'             => 'manage_options',
+                    'edit_others_posts'      => 'manage_options',
+                    'edit_private_posts'     => 'manage_options',
+                    'edit_published_posts'   => 'manage_options',
+                    'publish_posts'          => 'manage_options',
+                    'read_private_posts'     => 'manage_options',
+                    'delete_posts'           => 'manage_options',
+                    'delete_others_posts'    => 'manage_options',
+                    'delete_private_posts'   => 'manage_options',
+                    'delete_published_posts' => 'manage_options',
+                    'create_posts'           => 'manage_options',
+                ),
+            )
         );
     }
 
@@ -140,9 +155,7 @@ class Critical_Css_Type {
         $css = get_post_meta($post->ID,'critical_css', true);
         //$global_css = get_post_meta($post->ID,'global_critical', true);
         ?>
-        <!--
-        <label for="global">Make This CSS Global</label> &nbsp;<input id="global" type="checkbox" name="global_critical" value="1" <?php echo $global_css == 1 ? "checked='checked'" : ""; ?>/>
-        <hr>-->
+        
         <label>Add Critical CSS</label>
         <textarea style="width:100%; min-height:400px;" required id="critical_css" name="critical_css"><?php  echo esc_html( $css ); ?></textarea>
         <?php
